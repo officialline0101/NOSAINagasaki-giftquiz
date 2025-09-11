@@ -482,6 +482,25 @@
         padding: 50px 10px;
         margin-top: 30px;
     }
+
+.labelhissu {
+    display: block;
+    margin-bottom: 10px;
+    padding: 3px;
+    font-weight: 600;
+    background-color: #13ca5e;
+    color: white;
+    border-radius: 6px;
+    font-size: 18px;
+    text-align: center;
+    /* 中央揃え */
+    position: relative;
+    overflow: hidden;
+
+    /* 右に20pxずらす */
+            text-indent: 20px;
+}
+
     </style>
 </head>
 
@@ -495,28 +514,37 @@
     </div>
 
     <div class="container">
-        <h1>長崎県農業共済組合<br>プレゼントクイズ応募フォーム</h1>
+<h1>
+  長崎県農業共済組合<br>
+  プレゼントクイズ応募フォーム<br>
+  <span style="color: red; font-size: 0.7em;">
+    ※必須項目を全てご記入後送信をお願い致します。
+  </span>
+</h1>
         <div class="info-text">以下全て入力後【アンケート送信】ボタンを押してください。</div>
-        <div class="label">プレゼントクイズの答え</div>
-        <textarea id="message" rows="1" placeholder="入力してください"></textarea> <!-- メッセージ入力フィールド -->
+        <div class="labelhissu">プレゼントクイズの答え<span class="required">必須</span></div>
+        <textarea id="message" rows="1" placeholder="必須項目"></textarea> <!-- メッセージ入力フィールド -->
 
         <div class="label">今回の広報誌でよかった記事</div>
-        <textarea id="message2" rows="1" placeholder="入力してください"></textarea> <!-- メッセージ入力フィールド -->
+        <textarea id="message2" rows="1" placeholder="自由解答"></textarea> <!-- メッセージ入力フィールド -->
 
         <div class="label">載せてほしい記事や<br>NOSAIへの質問や日頃の思いなど</div>
-        <textarea id="message3" rows="1" placeholder="入力してください"></textarea> <!-- メッセージ入力フィールド -->
+        <textarea id="message3" rows="1" placeholder="自由解答"></textarea> <!-- メッセージ入力フィールド -->
 
-        <div class="label">郵便番号住所</div>
-        <textarea id="message4" rows="1" placeholder="入力してください"></textarea> <!-- メッセージ入力フィールド -->
+        <div class="labelhissu">郵便番号<span class="required">必須</span></div>
+        <textarea id="message4" rows="1" placeholder="必須項目"></textarea> <!-- メッセージ入力フィールド -->
 
-        <div class="label">氏名</div>
-        <textarea id="message5" rows="1" placeholder="入力してください"></textarea> <!-- メッセージ入力フィールド -->
+        <div class="labelhissu">住所<span class="required">必須</span></div>
+        <textarea id="message8" rows="1" placeholder="必須項目"></textarea> <!-- メッセージ入力フィールド -->
 
-        <div class="label">年齢</div>
-        <input type="tel" id="message6" placeholder="入力してください" pattern="[0-9]*" inputmode="numeric">
+        <div class="labelhissu">氏名<span class="required">必須</span></div>
+        <textarea id="message5" rows="1" placeholder="必須項目"></textarea> <!-- メッセージ入力フィールド -->
 
-        <div class="label">電話番号<br>（ハイフン無しでご記入下さい）</div>
-        <input type="tel" id="message7" placeholder="入力してください" pattern="[0-9]*" inputmode="numeric">
+        <div class="labelhissu">年齢<span class="required">必須</span></div>
+        <input type="tel" id="message6" placeholder="必須項目" pattern="[0-9]*" inputmode="numeric">
+
+        <div class="labelhissu">電話番号<span class="required">必須</span><br>（ハイフン無しでご記入下さい）</div>
+        <input type="tel" id="message7" placeholder="必須項目" pattern="[0-9]*" inputmode="numeric">
 
         <button class="submit-button" onclick="submitForm()" div id="section-message">送信</button>
     </div>
@@ -558,6 +586,7 @@
             const message5 = document.getElementById('message5').value;
             const message6 = document.getElementById('message6').value;
             const message7 = document.getElementById('message7').value;
+            const message8 = document.getElementById('message8').value;
 
             const formData = {
                 message,
@@ -567,6 +596,7 @@
                 message5,
                 message6,
                 message7,
+                message8,
             };
 
             // フォームデータのチェック
@@ -576,20 +606,8 @@
             }
 
             // フォームデータのチェック
-            if (!formData.message2) {
-                alert('今回の広報誌でよかった記事を入力してください。');
-                return;
-            }
-
-            // フォームデータのチェック
-            if (!formData.message3) {
-                alert('載せてほしい記事やNOSAIへの質問や日頃の思いなどを入力してください。');
-                return;
-            }
-
-            // フォームデータのチェック
             if (!formData.message4) {
-                alert('郵便番号住所を入力してください。');
+                alert('郵便番号を入力してください。');
                 return;
             }
 
@@ -611,10 +629,16 @@
                 return;
             }
 
+            // フォームデータのチェック
+            if (!formData.message8) {
+                alert('住所を入力してください。');
+                return;
+            }
+
             // LINEトークにメッセージを送信
             liff.sendMessages([{
                 type: 'text',
-                text: `≪プレゼントクイズ回答≫\n【クイズの答え】\n・${formData.message}\n\n【よかった記事】\n・${formData.message2}\n\n【質問や日頃の思い】\n・${formData.message3}\n\n【郵便番号住所】\n・${formData.message4}\n\n【氏名】\n・${formData.message5}\n\n【年齢】\n・${formData.message6}\n\n【電話番号】\n・${formData.message7}`
+                text: `≪プレゼントクイズ回答≫\n【クイズの答え】\n・${formData.message}\n\n【よかった記事】\n・${formData.message2}\n\n【質問や日頃の思い】\n・${formData.message3}\n\n【郵便番号】\n・${formData.message4}\n\n【住所】\n・${formData.message8}\n\n【氏名】\n・${formData.message5}\n\n【年齢】\n・${formData.message6}\n\n【電話番号】\n・${formData.message7}`
             }]).then(() => {
                 /* メッセージ送信成功時の処理 */
                 alert('ご記入ありがとうございます。');
